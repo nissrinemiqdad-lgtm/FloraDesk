@@ -1,0 +1,21 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.Flora{
+   color: #245C3A; 
+}
+.desk {
+    color: #83B887;
+}
+header{
+    background-color: #F1F7EF;
+    padding: 15px;
+    border-radius: 12px;
+}
+@media (max-width: 576px) {
+    .Desk {
+        display: block;
+    }
+}
