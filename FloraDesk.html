@@ -14,7 +14,7 @@
 <body>
     <header>
         <div class="d-flex align-items-centrer m-3">
-            <img src="images/pepiniere.png" alt="Illustration d'une pépinière" width="60" >
+            <img src="images/pepiniere.png" alt="Illustration d'une pépinière" width="60">
             <h1 class="mb-0 ms-2">
                 <span class="Flora">Flora</span><span class="Desk">Desk</span>
             </h1>
@@ -42,13 +42,42 @@
                 </div>
 
             </div>
+        </section>
+
+        <section id="meteo" class="m-4 p-4 bg-success bg-opacity-10 rounded-3">
+
+            <h2 class="text-success mb-4">Météo de la pépinière</h2>
+
+            <label for="ville-meteo" class="form-label">Ville</label>
+
+            <div class="d-flex flex-column flex-sm-row gap-2">
+                <input type="text" id="ville-meteo" class="form-control" placeholder="Ex : Youssoufia">
+
+                <button type="button" id="btn-meteo" class="btn btn-success text-nowrap">
+                    Consulter
+                </button>
+            </div>
+
+            <div id="chargement-meteo" class="d-none mt-3">
+                Chargement...
+            </div>
+
+            <div id="erreur-meteo" class="d-none mt-3"></div>
+
+            <div id="resultat-meteo" class="bg-white rounded-3 p-3 mt-4">
+                <p>Température : <span id="temperature">--</span> °C</p>
+                <p>Vent : <span id="vent">--</span></p>
+                <p>Précipitations : <span id="precipitations">--</span></p>
+                <p class="mb-0">Conseil : <span id="conseil-meteo">--</span></p>
+            </div>
 
         </section>
 
         <section id="inventaire">
             <h2 class="m-4">Inventaire des plantes</h2>
 
-            <div id="filter-plantes" class="d-flex flex-column flex-md-row align-items-stretch align-items-md-end gap-3 m-4">
+            <div id="filter-plantes"
+                class="d-flex flex-column flex-md-row align-items-stretch align-items-md-end gap-3 m-4">
 
                 <div class="mb-3 flex-fill">
                     <label for="nom" class="form-label">Nom de la plante</label>
