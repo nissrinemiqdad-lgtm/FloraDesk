@@ -246,6 +246,32 @@ function Supprimer(id) {
     ValeurStock.textContent = calculeValeurStock(Plantes) + " DH";
 }
 
+// Recherche et Filtrage : 
+const Recherche = document.querySelector("#nom");
+
+const Categorie = document.querySelector("#categorie");
+
+
+function filtrerPlantes() {
+    const recherche = Recherche.value.toLowerCase().trim();
+
+    const plantesFiltrees = Plantes.filter(plante =>
+        (plante.name.toLowerCase().includes(recherche) ||
+            plante.scientificName.toLowerCase().includes(recherche)) &&
+        (Categorie.value === "" || plante.category === Categorie.value)
+    );
+
+    ListePlantes.innerHTML = "";
+    AffichagePlantes(plantesFiltrees);
+}
+
+Recherche.addEventListener("input", function () {
+    filtrerPlantes();
+});
+
+Categorie.addEventListener("change", function () {
+    filtrerPlantes();
+});
 
 
 
