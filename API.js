@@ -8,7 +8,7 @@ export async function chargerPlantes(){
     // console.log(data);
 
     Plantes = data.plants
-    console.log(Plantes);
+    // console.log(Plantes);
     return Plantes;
     }
     catch(error){

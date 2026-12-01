@@ -1,7 +1,7 @@
 import { chargerPlantes } from "./API.js";
 
 
-const Plantes = await chargerPlantes();
+let Plantes = await chargerPlantes();
 
 const ListePlantes = document.querySelector("#liste-plantes")
 ListePlantes.className = "d-flex flex-wrap gap-3 mt-3";
@@ -37,7 +37,7 @@ function AffichagePlantes(plantes) {
         quantité.textContent = "quantité : " + plante.quantity
         quantité.className = "d-block text-secondary";
         if (plante.quantity <= 5) {
-            console.log(plante.name, plante.quantity);
+            // console.log(plante.name, plante.quantity);
 
             const badge = document.createElement("span");
             badge.textContent = "Stock critique";
@@ -51,7 +51,7 @@ function AffichagePlantes(plantes) {
         exposition.className = "d-block text-secondary";
 
         const prix = document.createElement('span')
-        prix.textContent = "price : " + plante.price + "DH"
+        prix.textContent = "price : " + plante.price + " DH"
         prix.className = "fw-bold text-success fs-5 mt-2 d-block fw-bold";
 
 
@@ -69,7 +69,7 @@ const ValeurStock = document.querySelector("#valeur-stock")
 
 totalPlantes.textContent = CalculetotalPlantes(Plantes);
 quantitéTotal.textContent = calculeTotaleQuantité(Plantes);
-ValeurStock.textContent = calculeValeurStock(Plantes)
+ValeurStock.textContent = calculeValeurStock(Plantes) + " DH"
 
 function CalculetotalPlantes(plantes) {
     return plantes.length;
@@ -83,15 +83,13 @@ function calculeValeurStock(plantes) {
     return plantes.reduce((totale, plante) => totale + (plante.quantity * plante.price), 0)
 }
 
-const FormPlante = document.querySelector("#form-plante");
 const ModalPlante = document.querySelector("#modal-plante");
 
-
 const ajouterButton = document.querySelector('#btn-ajouter')
-ajouterButton.addEventListener('click' , ouvrirModal)
+ajouterButton.addEventListener('click', ouvrirModal)
 
 const enregister = document.querySelector('#enregister')
-enregister.addEventListener('click' , FermerModal )
+enregister.addEventListener('click', FermerModal)
 
 
 function ouvrirModal() {
@@ -99,7 +97,111 @@ function ouvrirModal() {
     modal.show();
 }
 
-function FermerModal(){
+function FermerModal() {
     const modal = bootstrap.Modal.getInstance(ModalPlante);
-  modal.hide();
+    modal.hide();
 }
+
+
+const FormPlante = document.querySelector("#form-plante");
+
+FormPlante.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const nom = document.querySelector("#nom-plante").value;
+    const categorie = document.querySelector("#categorie-plante").value;
+    const exposition = document.querySelector("#exposition-plante").value;
+    const quantite = Number(document.querySelector("#quantite-plante").value);
+    const prix = Number(document.querySelector("#prix-plante").value);
+    const image = document.querySelector("#image-plante").value;
+    console.log(nom, categorie, exposition, quantite, prix, image);
+
+    const regexNom = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+    if (!regexNom.test(nom)) {
+
+        Swal.fire({
+            icon: "error",
+            title: "Nom invalide",
+            text: "Veuillez saisir un nom valide."
+        });
+        return;
+    }
+
+    if (categorie === "") {
+        Swal.fire({
+            icon: "error",
+            title: "Catégorie manquante",
+            text: "Veuillez choisir une catégorie."
+        });
+        return;
+    }
+
+    if (exposition === "") {
+        Swal.fire({
+            icon: "error",
+            title: "Exposition manquante",
+            text: "Veuillez choisir une exposition."
+        });
+        return;
+    }
+
+    const regexQuantite = /^\d+$/;
+
+    if (!regexQuantite.test(quantite.toString())) {
+        Swal.fire({
+            icon: "error",
+            title: "Quantité invalide",
+            text: "La quantité doit être un nombre entier positif ou égal à zéro."
+        });
+        return;
+    }
+
+    const regexPrix = /^\d+(\.\d+)?$/;
+
+    if (!regexPrix.test(prix.toString()) || prix <= 0) {
+        Swal.fire({
+            icon: "error",
+            title: "Prix invalide",
+            text: "Le prix doit être un nombre strictement positif."
+        });
+        return;
+    }
+
+    if (image !== "" && !/^https?:\/\/.+/.test(image)) {
+        Swal.fire({
+            icon: "error",
+            title: "URL invalide",
+            text: "Veuillez saisir une URL d'image valide."
+        });
+        return;
+    }
+
+    const nouvellePlante = {
+        id: crypto.randomUUID(),
+        name: nom,
+        category: categorie,
+        exposition: exposition,
+        quantity: quantite,
+        price: prix,
+        image: image
+    };
+    // console.log(nouvellePlante);
+    Plantes.push(nouvellePlante);
+    ListePlantes.innerHTML = "";
+    AffichagePlantes(Plantes);
+    FormPlante.reset();
+
+    totalPlantes.textContent = CalculetotalPlantes(Plantes);
+
+    quantitéTotal.textContent = calculeTotaleQuantité(Plantes);
+
+    ValeurStock.textContent = calculeValeurStock(Plantes) + " DH";
+});
+
+
+
+
+
+
+
+
