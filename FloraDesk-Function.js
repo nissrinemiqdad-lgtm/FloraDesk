@@ -55,7 +55,7 @@ function AffichagePlantes(plantes) {
         prix.className = "fw-bold text-success fs-5 mt-2 d-block fw-bold";
 
 
-        contenu.append(Nom, NomSientifique, categorie, quantité, exposition, prix );
+        contenu.append(Nom, NomSientifique, categorie, quantité, exposition, prix);
         Card.append(image, contenu);
         ListePlantes.appendChild(Card)
     });
@@ -67,19 +67,39 @@ const quantitéTotal = document.querySelector("#total-quantité")
 const ValeurStock = document.querySelector("#valeur-stock")
 
 
-totalPlantes.textContent =  CalculetotalPlantes(Plantes);
+totalPlantes.textContent = CalculetotalPlantes(Plantes);
 quantitéTotal.textContent = calculeTotaleQuantité(Plantes);
 ValeurStock.textContent = calculeValeurStock(Plantes)
 
-function CalculetotalPlantes(plantes){
+function CalculetotalPlantes(plantes) {
     return plantes.length;
 }
 
-function calculeTotaleQuantité(plantes){
-    return plantes.reduce((totale , Plante) =>  totale + Plante.quantity  , 0)
+function calculeTotaleQuantité(plantes) {
+    return plantes.reduce((totale, Plante) => totale + Plante.quantity, 0)
 }
 
-function calculeValeurStock(plantes){
-    return plantes.reduce((totale , plante) =>  totale + (plante.quantity*plante.price),0)
+function calculeValeurStock(plantes) {
+    return plantes.reduce((totale, plante) => totale + (plante.quantity * plante.price), 0)
 }
 
+const FormPlante = document.querySelector("#form-plante");
+const ModalPlante = document.querySelector("#modal-plante");
+
+
+const ajouterButton = document.querySelector('#btn-ajouter')
+ajouterButton.addEventListener('click' , ouvrirModal)
+
+const enregister = document.querySelector('#enregister')
+enregister.addEventListener('click' , FermerModal )
+
+
+function ouvrirModal() {
+    const modal = new bootstrap.Modal(ModalPlante);
+    modal.show();
+}
+
+function FermerModal(){
+    const modal = bootstrap.Modal.getInstance(ModalPlante);
+  modal.hide();
+}
