@@ -6,6 +6,8 @@ let Plantes = await chargerPlantes();
 const ListePlantes = document.querySelector("#liste-plantes")
 ListePlantes.className = "d-flex flex-wrap gap-3 mt-3";
 
+// L'affichage :
+
 function AffichagePlantes(plantes) {
     plantes.forEach(plante => {
         const Card = document.createElement('div')
@@ -54,34 +56,63 @@ function AffichagePlantes(plantes) {
         prix.textContent = "price : " + plante.price + " DH"
         prix.className = "fw-bold text-success fs-5 mt-2 d-block fw-bold";
 
+        const btnSupprimer = document.createElement("button");
+        btnSupprimer.textContent = "Supprimer";
+        btnSupprimer.className = "btn btn-danger mt-3";
+        btnSupprimer.addEventListener("click", function () {
+            Swal.fire({
+                title: "Êtes-vous sûre ?",
+                text: "Cette plante sera supprimée définitivement.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Oui, supprimer",
+                cancelButtonText: "Annuler"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Supprimer(plante.id);
+                }
+            });
+        });
 
-        contenu.append(Nom, NomSientifique, categorie, quantité, exposition, prix);
+
+        contenu.append(Nom, NomSientifique, categorie, quantité, exposition, prix , btnSupprimer);
         Card.append(image, contenu);
         ListePlantes.appendChild(Card)
     });
 }
 AffichagePlantes(Plantes);
 
+// Tableau de bord :
+
 const totalPlantes = document.querySelector("#total-plantes")
 const quantitéTotal = document.querySelector("#total-quantité")
 const ValeurStock = document.querySelector("#valeur-stock")
 
-
-totalPlantes.textContent = CalculetotalPlantes(Plantes);
-quantitéTotal.textContent = calculeTotaleQuantité(Plantes);
-ValeurStock.textContent = calculeValeurStock(Plantes) + " DH"
+// Le calcule des plantes :
 
 function CalculetotalPlantes(plantes) {
     return plantes.length;
 }
 
+// Calcule de quantité :
+
 function calculeTotaleQuantité(plantes) {
     return plantes.reduce((totale, Plante) => totale + Plante.quantity, 0)
 }
 
+// Le calcule de stock :
+
 function calculeValeurStock(plantes) {
     return plantes.reduce((totale, plante) => totale + (plante.quantity * plante.price), 0)
 }
+
+// Affichage dans les cases :
+
+totalPlantes.textContent = CalculetotalPlantes(Plantes);
+quantitéTotal.textContent = calculeTotaleQuantité(Plantes);
+ValeurStock.textContent = calculeValeurStock(Plantes) + " DH"
+
+// les deux button (ajouer et enregistrer) :
 
 const ModalPlante = document.querySelector("#modal-plante");
 
@@ -91,17 +122,21 @@ ajouterButton.addEventListener('click', ouvrirModal)
 const enregister = document.querySelector('#enregister')
 enregister.addEventListener('click', FermerModal)
 
+// L'ouverture du Modal :
 
 function ouvrirModal() {
     const modal = new bootstrap.Modal(ModalPlante);
     modal.show();
 }
 
+// La fermature du Modal :
+
 function FermerModal() {
     const modal = bootstrap.Modal.getInstance(ModalPlante);
     modal.hide();
 }
 
+// L'ajoute d'une card :
 
 const FormPlante = document.querySelector("#form-plante");
 
@@ -185,21 +220,31 @@ FormPlante.addEventListener("submit", function (event) {
         price: prix,
         image: image
     };
-    // console.log(nouvellePlante);
+    
     Plantes.push(nouvellePlante);
     ListePlantes.innerHTML = "";
     AffichagePlantes(Plantes);
-    FormPlante.reset();
 
+    FormPlante.reset();
+    
+    totalPlantes.textContent = CalculetotalPlantes(Plantes);
+    quantitéTotal.textContent = calculeTotaleQuantité(Plantes);
+    ValeurStock.textContent = calculeValeurStock(Plantes) + " DH";
+});
+
+
+// La suppression :
+
+function Supprimer(id) {
+    Plantes = Plantes.filter(plante => plante.id !== id);
+    ListePlantes.innerHTML = "";
+    AffichagePlantes(Plantes);
     totalPlantes.textContent = CalculetotalPlantes(Plantes);
 
     quantitéTotal.textContent = calculeTotaleQuantité(Plantes);
 
     ValeurStock.textContent = calculeValeurStock(Plantes) + " DH";
-});
-
-
-
+}
 
 
 
