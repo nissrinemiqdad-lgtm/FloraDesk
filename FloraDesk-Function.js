@@ -36,6 +36,15 @@ function AffichagePlantes(plantes) {
         const quantité = document.createElement('span')
         quantité.textContent = "quantité : " + plante.quantity
         quantité.className = "d-block text-secondary";
+        if (plante.quantity <= 5) {
+            console.log(plante.name, plante.quantity);
+
+            const badge = document.createElement("span");
+            badge.textContent = "Stock critique";
+            badge.className = "badge bg-danger";
+
+            contenu.appendChild(badge);
+        }
 
         const exposition = document.createElement('span')
         exposition.textContent = "exposition : " + plante.exposition
@@ -46,9 +55,9 @@ function AffichagePlantes(plantes) {
         prix.className = "fw-bold text-success fs-5 mt-2 d-block fw-bold";
 
 
-        contenu.append(Nom, NomSientifique, categorie, quantité, exposition, prix);
+        contenu.append(Nom, NomSientifique, categorie, quantité, exposition, prix );
         Card.append(image, contenu);
         ListePlantes.appendChild(Card)
     });
-} 
+}
 AffichagePlantes(Plantes);
