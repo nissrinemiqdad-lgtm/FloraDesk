@@ -61,3 +61,25 @@ function AffichagePlantes(plantes) {
     });
 }
 AffichagePlantes(Plantes);
+
+const totalPlantes = document.querySelector("#total-plantes")
+const quantitéTotal = document.querySelector("#total-quantité")
+const ValeurStock = document.querySelector("#valeur-stock")
+
+
+totalPlantes.textContent =  CalculetotalPlantes(Plantes);
+quantitéTotal.textContent = calculeTotaleQuantité(Plantes);
+ValeurStock.textContent = calculeValeurStock(Plantes)
+
+function CalculetotalPlantes(plantes){
+    return plantes.length;
+}
+
+function calculeTotaleQuantité(plantes){
+    return plantes.reduce((totale , Plante) =>  totale + Plante.quantity  , 0)
+}
+
+function calculeValeurStock(plantes){
+    return plantes.reduce((totale , plante) =>  totale + (plante.quantity*plante.price),0)
+}
+
