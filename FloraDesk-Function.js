@@ -75,7 +75,7 @@ function AffichagePlantes(plantes) {
         });
 
 
-        contenu.append(Nom, NomSientifique, categorie, quantité, exposition, prix , btnSupprimer);
+        contenu.append(Nom, NomSientifique, categorie, quantité, exposition, prix, btnSupprimer);
         Card.append(image, contenu);
         ListePlantes.appendChild(Card)
     });
@@ -220,13 +220,13 @@ FormPlante.addEventListener("submit", function (event) {
         price: prix,
         image: image
     };
-    
+
     Plantes.push(nouvellePlante);
     ListePlantes.innerHTML = "";
     AffichagePlantes(Plantes);
 
     FormPlante.reset();
-    
+
     totalPlantes.textContent = CalculetotalPlantes(Plantes);
     quantitéTotal.textContent = calculeTotaleQuantité(Plantes);
     ValeurStock.textContent = calculeValeurStock(Plantes) + " DH";
@@ -273,6 +273,25 @@ Categorie.addEventListener("change", function () {
     filtrerPlantes();
 });
 
+// Tri des plantes : 
+
+const Tri = document.querySelector("#Tri");
+Tri.addEventListener("change", () => {
+    const choixTri = Tri.value;
+    if (choixTri === "stock-croissant") {
+        Plantes.sort((a, b) => a.quantity - b.quantity);
+    } else if (choixTri === "stock-décroissant") {
+        Plantes.sort((a, b) => b.quantity - a.quantity);
+
+    }
+    else if (choixTri === "prix-croissant") {
+        Plantes.sort((a, b) => a.price - b.price);
+    } else if (choixTri === "prix-décroissant") {
+        Plantes.sort((a, b) => b.price - a.price);
+    }
+    ListePlantes.innerHTML = "";
+    AffichagePlantes(Plantes);
+})
 
 
 
