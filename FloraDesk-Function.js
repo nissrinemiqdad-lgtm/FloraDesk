@@ -83,7 +83,7 @@ function AffichagePlantes() {
         const btnModifier = document.createElement("button");
         btnModifier.textContent = "Modifier";
         btnModifier.className = "btn btn-warning mt-3 float-end";
-        btnModifier.addEventListener('click', modification)
+        btnModifier.addEventListener('click', () => modification(plante));
 
         contenu.append(nom, nomSientifique, categorie, quantité, exposition, prix, btnSupprimer, btnModifier);
         card.append(image, contenu);
@@ -165,7 +165,7 @@ const formPlante = document.querySelector("#form-plante");
 
 formPlante.addEventListener("submit", function (event) {
     event.preventDefault();
-     
+
     const nom = nomPlante.value;
     const categorie = categoriePlante.value;
     const exposition = expositionPlante.value;
@@ -232,18 +232,32 @@ formPlante.addEventListener("submit", function (event) {
         });
         return;
     }
+    if (planteAModifier === null) {
 
-    const nouvellePlante = {
-        id: crypto.randomUUID(),
-        name: nom,
-        category: categorie,
-        exposition: exposition,
-        quantity: quantite,
-        price: prix,
-        image: image
-    };
+        const nouvellePlante = {
+            id: crypto.randomUUID(),
+            name: nom,
+            category: categorie,
+            exposition: exposition,
+            quantity: quantite,
+            price: prix,
+            image: image
+        };
 
-    PLANTES.push(nouvellePlante);
+        PLANTES.push(nouvellePlante);
+
+    } else {
+
+        const index = PLANTES.findIndex(p => p.id === planteAModifier.id);
+        PLANTES[index] = {
+            ...planteAModifier,
+            category: categorie,
+            quantity: quantite,
+            price: prix
+        };
+    }
+    planteAModifier = null;
+
     AffichagePlantes();
     formPlante.reset();
     tableauDeBord_statistique()
@@ -285,10 +299,18 @@ Recherche.addEventListener("input", AffichagePlantes);
 Categorie.addEventListener("change", AffichagePlantes);
 tri.addEventListener("change", AffichagePlantes);
 
+let planteAModifier = null;
 
+function modification(plante) {
+    nomPlante.value = plante.name;
+    categoriePlante.value = plante.category;
+    expositionPlante.value = plante.exposition;
+    quantitePlante.value = plante.quantity;
+    prixPlante.value = plante.price;
+    imagePlante.value = plante.image;
 
-function modification() {
-
+    planteAModifier = plante;
+    ouvrirModal()
 }
 
 
