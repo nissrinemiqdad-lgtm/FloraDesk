@@ -1,18 +1,25 @@
 import { chargerPlantes } from "./API.js";
 
 
-let Plantes = await chargerPlantes();
+let PLANTES = await chargerPlantes();
 
-const ListePlantes = document.querySelector("#liste-plantes")
-ListePlantes.className = "d-flex flex-wrap gap-3 mt-3";
+let listePlantes = document.querySelector("#liste-plantes")
+listePlantes.className = "d-flex flex-wrap gap-3 mt-3";
+const Recherche = document.querySelector("#nom");
+const Categorie = document.querySelector("#categorie");
+const tri = document.querySelector("#Tri");
 
 // L'affichage :
 
-function AffichagePlantes(plantes) {
-    plantes.forEach(plante => {
-        const Card = document.createElement('div')
-        Card.className = "card p-3 order-0 shadow-sm rounded-4 overflow-hidden flex-grow-1";
-        Card.style.width = "250px";
+function AffichagePlantes() {
+    listePlantes.innerHTML = "";
+    let plantesAffichees = [...PLANTES];
+
+    plantesAffichees = filtrerPlantes(plantesAffichees);
+    plantesAffichees.forEach(plante => {
+        const card = document.createElement('div')
+        card.className = "card p-3 order-0 shadow-sm rounded-4 overflow-hidden flex-grow-1";
+        card.style.width = "250px";
 
         const contenu = document.createElement("div");
         contenu.className = "card-body";
@@ -23,13 +30,13 @@ function AffichagePlantes(plantes) {
         image.style.height = "180px";
         image.style.objectFit = "cover";
 
-        const Nom = document.createElement('h5')
-        Nom.textContent = plante.name
-        Nom.className = "card-title fw-bold text-success";
+        const nom = document.createElement('h5')
+        nom.textContent = plante.name
+        nom.className = "card-title fw-bold text-success";
 
-        const NomSientifique = document.createElement('p')
-        NomSientifique.textContent = plante.scientificName;
-        NomSientifique.className = "text-muted fst-italic small";
+        const nomSientifique = document.createElement('p')
+        nomSientifique.textContent = plante.scientificName;
+        nomSientifique.className = "text-muted fst-italic small";
 
         const categorie = document.createElement("span")
         categorie.textContent = plante.category
@@ -47,7 +54,6 @@ function AffichagePlantes(plantes) {
 
             contenu.appendChild(badge);
         }
-
         const exposition = document.createElement('span')
         exposition.textContent = "exposition : " + plante.exposition
         exposition.className = "d-block text-secondary";
@@ -58,7 +64,7 @@ function AffichagePlantes(plantes) {
 
         const btnSupprimer = document.createElement("button");
         btnSupprimer.textContent = "Supprimer";
-        btnSupprimer.className = "btn btn-danger mt-3";
+        btnSupprimer.className = "btn btn-danger mt-3 float-start";
         btnSupprimer.addEventListener("click", function () {
             Swal.fire({
                 title: "Êtes-vous sûre ?",
@@ -74,19 +80,23 @@ function AffichagePlantes(plantes) {
             });
         });
 
+        const btnModifier = document.createElement("button");
+        btnModifier.textContent = "Modifier";
+        btnModifier.className = "btn btn-warning mt-3 float-end";
+        btnModifier.addEventListener('click', modification)
 
-        contenu.append(Nom, NomSientifique, categorie, quantité, exposition, prix, btnSupprimer);
-        Card.append(image, contenu);
-        ListePlantes.appendChild(Card)
+        contenu.append(nom, nomSientifique, categorie, quantité, exposition, prix, btnSupprimer, btnModifier);
+        card.append(image, contenu);
+        listePlantes.appendChild(card)
     });
 }
-AffichagePlantes(Plantes);
+AffichagePlantes();
 
 // Tableau de bord :
 
 const totalPlantes = document.querySelector("#total-plantes")
 const quantitéTotal = document.querySelector("#total-quantité")
-const ValeurStock = document.querySelector("#valeur-stock")
+const valeurStock = document.querySelector("#valeur-stock")
 
 // Le calcule des plantes :
 
@@ -106,15 +116,19 @@ function calculeValeurStock(plantes) {
     return plantes.reduce((totale, plante) => totale + (plante.quantity * plante.price), 0)
 }
 
-// Affichage dans les cases :
+// Affichage dans tableau de bord  :
 
-totalPlantes.textContent = CalculetotalPlantes(Plantes);
-quantitéTotal.textContent = calculeTotaleQuantité(Plantes);
-ValeurStock.textContent = calculeValeurStock(Plantes) + " DH"
+function tableauDeBord_statistique() {
+    totalPlantes.textContent = CalculetotalPlantes(PLANTES);
+    quantitéTotal.textContent = calculeTotaleQuantité(PLANTES);
+    valeurStock.textContent = calculeValeurStock(PLANTES) + " DH"
+}
+tableauDeBord_statistique()
+
 
 // les deux button (ajouer et enregistrer) :
 
-const ModalPlante = document.querySelector("#modal-plante");
+const modalPlante = document.querySelector("#modal-plante");
 
 const ajouterButton = document.querySelector('#btn-ajouter')
 ajouterButton.addEventListener('click', ouvrirModal)
@@ -125,31 +139,39 @@ enregister.addEventListener('click', FermerModal)
 // L'ouverture du Modal :
 
 function ouvrirModal() {
-    const modal = new bootstrap.Modal(ModalPlante);
+    const modal = new bootstrap.Modal(modalPlante);
     modal.show();
 }
 
 // La fermature du Modal :
 
 function FermerModal() {
-    const modal = bootstrap.Modal.getInstance(ModalPlante);
+    const modal = bootstrap.Modal.getInstance(modalPlante);
     modal.hide();
 }
 
+// selection des élements de MODAL :
+
+const nomPlante = document.querySelector("#nom-plante");
+const categoriePlante = document.querySelector("#categorie-plante");
+const expositionPlante = document.querySelector("#exposition-plante");
+const quantitePlante = document.querySelector("#quantite-plante");
+const prixPlante = document.querySelector("#prix-plante");
+const imagePlante = document.querySelector("#image-plante");
+
 // L'ajoute d'une card :
 
-const FormPlante = document.querySelector("#form-plante");
+const formPlante = document.querySelector("#form-plante");
 
-FormPlante.addEventListener("submit", function (event) {
+formPlante.addEventListener("submit", function (event) {
     event.preventDefault();
-
-    const nom = document.querySelector("#nom-plante").value;
-    const categorie = document.querySelector("#categorie-plante").value;
-    const exposition = document.querySelector("#exposition-plante").value;
-    const quantite = Number(document.querySelector("#quantite-plante").value);
-    const prix = Number(document.querySelector("#prix-plante").value);
-    const image = document.querySelector("#image-plante").value;
-    console.log(nom, categorie, exposition, quantite, prix, image);
+     
+    const nom = nomPlante.value;
+    const categorie = categoriePlante.value;
+    const exposition = expositionPlante.value;
+    const quantite = Number(quantitePlante.value);
+    const prix = Number(prixPlante.value);
+    const image = imagePlante.value
 
     const regexNom = /^[a-zA-ZÀ-ÿ\s'-]+$/;
     if (!regexNom.test(nom)) {
@@ -202,10 +224,10 @@ FormPlante.addEventListener("submit", function (event) {
         return;
     }
 
-    if (image !== "" && !/^https?:\/\/.+/.test(image)) {
+    if (image == "" || !/^https?:\/\/.+/.test(image)) {
         Swal.fire({
             icon: "error",
-            title: "URL invalide",
+            title: "champ image invalide",
             text: "Veuillez saisir une URL d'image valide."
         });
         return;
@@ -221,77 +243,55 @@ FormPlante.addEventListener("submit", function (event) {
         image: image
     };
 
-    Plantes.push(nouvellePlante);
-    ListePlantes.innerHTML = "";
-    AffichagePlantes(Plantes);
-
-    FormPlante.reset();
-
-    totalPlantes.textContent = CalculetotalPlantes(Plantes);
-    quantitéTotal.textContent = calculeTotaleQuantité(Plantes);
-    ValeurStock.textContent = calculeValeurStock(Plantes) + " DH";
+    PLANTES.push(nouvellePlante);
+    AffichagePlantes();
+    formPlante.reset();
+    tableauDeBord_statistique()
 });
-
 
 // La suppression :
 
 function Supprimer(id) {
-    Plantes = Plantes.filter(plante => plante.id !== id);
-    ListePlantes.innerHTML = "";
-    AffichagePlantes(Plantes);
-    totalPlantes.textContent = CalculetotalPlantes(Plantes);
-
-    quantitéTotal.textContent = calculeTotaleQuantité(Plantes);
-
-    ValeurStock.textContent = calculeValeurStock(Plantes) + " DH";
+    PLANTES = PLANTES.filter(plante => plante.id !== id);
+    AffichagePlantes();
+    tableauDeBord_statistique()
 }
 
 // Recherche et Filtrage : 
-const Recherche = document.querySelector("#nom");
 
-const Categorie = document.querySelector("#categorie");
-
-
-function filtrerPlantes() {
+function filtrerPlantes(plantes) {
     const recherche = Recherche.value.toLowerCase().trim();
+    const choixTri = tri.value;
 
-    const plantesFiltrees = Plantes.filter(plante =>
+    plantes = plantes.filter(plante =>
         (plante.name.toLowerCase().includes(recherche) ||
             plante.scientificName.toLowerCase().includes(recherche)) &&
         (Categorie.value === "" || plante.category === Categorie.value)
     );
-
-    ListePlantes.innerHTML = "";
-    AffichagePlantes(plantesFiltrees);
-}
-
-Recherche.addEventListener("input", function () {
-    filtrerPlantes();
-});
-
-Categorie.addEventListener("change", function () {
-    filtrerPlantes();
-});
-
-// Tri des plantes : 
-
-const Tri = document.querySelector("#Tri");
-Tri.addEventListener("change", () => {
-    const choixTri = Tri.value;
     if (choixTri === "stock-croissant") {
-        Plantes.sort((a, b) => a.quantity - b.quantity);
+        plantesFiltrees.sort((a, b) => a.quantity - b.quantity);
     } else if (choixTri === "stock-décroissant") {
-        Plantes.sort((a, b) => b.quantity - a.quantity);
-
+        plantesFiltrees.sort((a, b) => b.quantity - a.quantity);
     }
     else if (choixTri === "prix-croissant") {
-        Plantes.sort((a, b) => a.price - b.price);
+        plantesFiltrees.sort((a, b) => a.price - b.price);
     } else if (choixTri === "prix-décroissant") {
-        Plantes.sort((a, b) => b.price - a.price);
+        plantesFiltrees.sort((a, b) => b.price - a.price);
     }
-    ListePlantes.innerHTML = "";
-    AffichagePlantes(Plantes);
-})
+    return plantes;
+}
+
+Recherche.addEventListener("input", AffichagePlantes);
+Categorie.addEventListener("change", AffichagePlantes);
+tri.addEventListener("change", AffichagePlantes);
+
+
+
+function modification() {
+
+}
+
+
 
 
 
