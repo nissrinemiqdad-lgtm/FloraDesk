@@ -101,7 +101,8 @@ const valeurStock = document.querySelector("#valeur-stock")
 // Le calcule des plantes :
 
 function CalculetotalPlantes(plantes) {
-    return plantes.length;
+    let totalPlante = plantes.filter(plante => plante.quantity > 0)
+    return totalPlante.length
 }
 
 // Calcule de quantité :
@@ -232,6 +233,7 @@ formPlante.addEventListener("submit", function (event) {
         });
         return;
     }
+    // question formateur 
     if (planteAModifier === null) {
 
         const nouvellePlante = {
@@ -283,14 +285,14 @@ function filtrerPlantes(plantes) {
         (Categorie.value === "" || plante.category === Categorie.value)
     );
     if (choixTri === "stock-croissant") {
-        plantesFiltrees.sort((a, b) => a.quantity - b.quantity);
+        plantes.sort((a, b) => a.quantity - b.quantity);
     } else if (choixTri === "stock-décroissant") {
-        plantesFiltrees.sort((a, b) => b.quantity - a.quantity);
+        plantes.sort((a, b) => b.quantity - a.quantity);
     }
     else if (choixTri === "prix-croissant") {
-        plantesFiltrees.sort((a, b) => a.price - b.price);
+        plantes.sort((a, b) => a.price - b.price);
     } else if (choixTri === "prix-décroissant") {
-        plantesFiltrees.sort((a, b) => b.price - a.price);
+        plantes.sort((a, b) => b.price - a.price);
     }
     return plantes;
 }
@@ -312,6 +314,7 @@ function modification(plante) {
     planteAModifier = plante;
     ouvrirModal()
 }
+
 
 
 
