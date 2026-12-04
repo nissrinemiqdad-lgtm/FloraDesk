@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="FloraDesk.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/pepiniere.png">
+    <script type="module" src="FloraDesk-Function.js" defer></script>
+    <script type="module" src="Meteo.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="d-flex align-items-centrer m-3">
+            <img src="images/pepiniere.png" alt="Illustration d'une pépinière" width="60">
+            <h1 class="mb-0 ms-2">
+                <span class="Flora">Flora</span><span class="Desk">Desk</span>
+            </h1>
+        </div>
+    </header>
+    <main>
+        <section id="dashboard">
+            <h2 class="mt-2 m-4">Tableau de bord</h2>
+
+            <div class="d-flex flex-wrap gap-3 m-4">
+
+                <div class="card p-3 flex-grow-1">
+                    <h5 class="text-secondary fw-semibold">Nombre de plantes</h5>
+                    <p class="fs-2 fw-bold text-success mb-0" id="total-plantes">0</p>
+                </div>
+
+                <div class="card p-3 flex-grow-1">
+                    <h5 class="text-secondary fw-semibold">Quantité totale</h5>
+                    <p class="fs-2 fw-bold text-success mb-0" id="total-quantité">0</p>
+                </div>
+
+                <div class="card p-3 flex-grow-1">
+                    <h5 class="text-secondary fw-semibold">Valeur du stock</h5>
+                    <p class="fs-2 fw-bold text-success mb-0" id="valeur-stock">0 DH</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="meteo" class="m-4 p-4 bg-success bg-opacity-10 rounded-3">
+
+            <h2 class="text-success mb-4">Météo de la pépinière</h2>
+            <label for="ville-meteo" class="form-label">Ville</label>
+
+            <div class="d-flex flex-column flex-sm-row gap-2">
+                <select id="ville-meteo" class="form-select">
+                    <option value="">Choisir une ville</option>
+                </select>
+
+                <button type="button" id="btn-meteo" class="btn btn-success text-nowrap">
+                    Consulter
+                </button>
+            </div>
+
+            <div id="chargement-meteo" class="d-none mt-3">
+                Chargement...
+            </div>
+
+            <div id="erreur-meteo" class="d-none mt-3"></div>
+
+            <div id="resultat-meteo" class="bg-white rounded-3 p-3 mt-4">
+                <p>Température : <span id="temperature">--</span></p>
+                <p>Vent : <span id="vent">--</span></p>
+                <p>Précipitations : <span id="precipitations">--</span></p>
+                <p class="mb-0">Conseil : <span id="conseil-meteo">--</span></p>
+            </div>
+
+        </section>
+
+        <section id="inventaire">
+            <h2 class="m-4">Inventaire des plantes</h2>
+
+            <div id="filter-plantes"
+                class="d-flex flex-column flex-md-row align-items-stretch align-items-md-end gap-3 m-4">
+
+                <div class="mb-3 flex-fill">
+                    <label for="nom" class="form-label">Nom de la plante</label>
+                    <input type="text" id="nom" class="form-control" placeholder="Ex : Monstera">
+                </div>
+                <div class="mb-3 flex-fill">
+                    <label for="categorie" class="form-label">Catégorie</label>
+                    <select id="categorie" class="form-select">
+                        <option value="">Choisir une catégorie</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                </div>
+                <div class="mb-3 flex-fill">
+                    <label for="Tri" class="form-label">Tri</label>
+                    <select id="Tri" class="form-select">
+                        <option value="">trier par ...</option>
+                        <option value="stock-croissant">stock croissant</option>
+                        <option value="stock-décroissant">stock décroissant</option>
+                        <option value="prix-croissant">Prix croissant</option>
+                        <option value="prix-décroissant">Prix décroissant</option>
+                    </select>
+                </div>
+                <button type="button" id="btn-ajouter" class="btn btn-success flex-fill  mb-3 text-nowrap">
+                    Ajouter une plante
+                </button>
+            </div>
+        </section>
+        <section id="plante" class="m-4">
+
+            <div class="d-flex align-items-center">
+                <h2>Nos Plantes</h2>
+
+                <button class="btn btn-success ms-auto">
+                    Voir Plus ->
+                </button>
+            </div>
+
+            <div id="liste-plantes" class="d-flex flex-wrap gap-3 mt-3">
+            </div>
+
+        </section>
+
+        <div class="modal fade" id="modal-plante" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered ">
+                <div class="modal-content">
+
+                    <div class="modal-body">
+                        <form id="form-plante">
+                            <div class="mb-3">
+                                <label for="nom-plante" class="form-label">Nom de la plante</label>
+                                <input type="text" id="nom-plante" class="form-control">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="categorie-plante" class="form-label">Catégorie</label>
+                                <select id="categorie-plante" class="form-select">
+                                    <option value="">Choisir une catégorie</option>
+                                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                                    <option value="Aromatique">Aromatique</option>
+                                    <option value="Arbre fruitier">Arbre fruitier</option>
+                                    <option value="Succulente">Succulente</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="exposition-plante" class="form-label">Exposition</label>
+                                <select id="exposition-plante" class="form-select">
+                                    <option value="">Choisir une exposition</option>
+                                    <option value="Plein soleil">Plein soleil</option>
+                                    <option value="Mi-ombre">Mi-ombre</option>
+                                    <option value="Ombre">Ombre</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="quantite-plante" class="form-label">Quantité</label>
+                                <input type="number" id="quantite-plante" class="form-control">
+                                <div class="mb-3">
+                                    <label for="prix-plante" class="form-label">Prix unitaire (DH)</label>
+                                    <input type="number" id="prix-plante" class="form-control">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="image-plante" class="form-label">URL de l'image (facultatif)</label>
+                                    <input type="url" id="image-plante" class="form-control">
+                                </div>
+                        </form>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" id="enregister" form="form-plante" class="btn btn-success">
+                            Enregistrer
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
