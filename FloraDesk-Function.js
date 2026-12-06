@@ -2,11 +2,16 @@ import { chargerPlantes } from "./API.js";
 
 let PLANTES = []
 const erreurPlantes = document.querySelector("#erreur-plantes");
+const chargementPlantes = document.querySelector("#chargement-plantes");
+const chargementMeteo = document.querySelector("#chargement-meteo");
+
 try {
     PLANTES = await chargerPlantes();
 } catch (error) {
     console.error("Impossible de charger les plantes :", error);
     erreurPlantes.classList.remove("d-none");
+}finally {
+    chargementPlantes.classList.add("d-none");
 }
 
 let listePlantes = document.querySelector("#liste-plantes")
