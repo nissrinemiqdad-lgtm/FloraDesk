@@ -1,6 +1,8 @@
 import { villesMaroc } from "./villeMaroc.js";
 
 const villeMeteo = document.querySelector("#ville-meteo");
+const chargementMeteo = document.querySelector("#chargement-meteo");
+const erreurMeteo = document.querySelector("#erreur-meteo");
 
 const temperature = document.querySelector('#temperature')
 const vent = document.querySelector('#vent')
@@ -50,10 +52,13 @@ function donnerConseil(data) {
 
 let meteoville = null
 ConsulteMeteo.addEventListener("click", async (e) => {
-    // console.log(e.currentTarget.value);
+    
     let id = villeMeteo.value
-    meteoville = villesMaroc.find(ville => ville.id == id)
-    //    console.log(meteoville);
+    meteoville = villesMaroc.find(ville => ville.id == id);
+     chargementMeteo.classList.remove("d-none");
+     erreurMeteo.classList.add("d-none");
+     
+    try{
     let data = await fetchVille(meteoville)
     console.log(data);
 
@@ -61,6 +66,15 @@ ConsulteMeteo.addEventListener("click", async (e) => {
     vent.textContent = `${data.current.wind_speed_10m} ${data.current_units.wind_speed_10m}`;
     precipitation.textContent = `${data.current.precipitation} ${data.current_units.precipitation}`;
     conseil.textContent = donnerConseil(data);
+    }catch (error) {
+        console.error("Erreur météo :", error);
+
+        erreurMeteo.classList.remove("d-none");
+    }
+    finally {
+        
+        chargementMeteo.classList.add("d-none");
+    }
 })
 
 
