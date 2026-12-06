@@ -118,6 +118,9 @@
                 <h2>Nos Plantes</h2>
 
             </div>
+            <div id="erreur-plantes" class="alert alert-danger d-none" role="alert">
+                Impossible de charger les plantes. Veuillez réessayer plus tard.
+            </div>
 
             <div id="liste-plantes" class="d-flex flex-wrap gap-3 mt-3">
             </div>
@@ -165,7 +168,7 @@
 
                                 <div class="mb-3">
                                     <label for="image-plante" class="form-label">URL de l'image (facultatif)</label>
-                                    <input type="url" id="image-plante" class="form-control">
+                                    <input type="text" id="image-plante" class="form-control">
                                 </div>
                         </form>
                     </div>

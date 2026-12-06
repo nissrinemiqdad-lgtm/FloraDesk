@@ -1,7 +1,13 @@
 import { chargerPlantes } from "./API.js";
 
-
-let PLANTES = await chargerPlantes();
+let PLANTES = []
+const erreurPlantes = document.querySelector("#erreur-plantes");
+try {
+    PLANTES = await chargerPlantes();
+} catch (error) {
+    console.error("Impossible de charger les plantes :", error);
+    erreurPlantes.classList.remove("d-none");
+}
 
 let listePlantes = document.querySelector("#liste-plantes")
 listePlantes.className = "d-flex flex-wrap gap-3 mt-3";
@@ -134,9 +140,6 @@ const modalPlante = document.querySelector("#modal-plante");
 const ajouterButton = document.querySelector('#btn-ajouter')
 ajouterButton.addEventListener('click', ouvrirModal)
 
-const enregister = document.querySelector('#enregister')
-enregister.addEventListener('click', FermerModal)
-
 // L'ouverture du Modal :
 
 function ouvrirModal() {
@@ -262,6 +265,7 @@ formPlante.addEventListener("submit", function (event) {
 
     AffichagePlantes();
     formPlante.reset();
+    FermerModal()
     tableauDeBord_statistique()
 });
 
