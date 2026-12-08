@@ -3,19 +3,19 @@ import { chargerPlantes } from "./API.js";
 let PLANTES = []
 const erreurPlantes = document.querySelector("#erreur-plantes");
 const chargementPlantes = document.querySelector("#chargement-plantes");
-const chargementMeteo = document.querySelector("#chargement-meteo");
 
 try {
     PLANTES = await chargerPlantes();
 } catch (error) {
     console.error("Impossible de charger les plantes :", error);
     erreurPlantes.classList.remove("d-none");
-}finally {
+} finally {
     chargementPlantes.classList.add("d-none");
 }
 
 let listePlantes = document.querySelector("#liste-plantes")
 listePlantes.className = "d-flex flex-wrap gap-3 mt-3";
+
 const Recherche = document.querySelector("#nom");
 const Categorie = document.querySelector("#categorie");
 const tri = document.querySelector("#Tri");
@@ -293,6 +293,12 @@ function filtrerPlantes(plantes) {
             plante.scientificName.toLowerCase().includes(recherche)) &&
         (Categorie.value === "" || plante.category === Categorie.value)
     );
+    if (choixTri === "nom-croissant") {
+        plantes.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    else if (choixTri === "nom-décroissant") {
+        plantes.sort((a, b) => b.name.localeCompare(a.name));
+    }
     if (choixTri === "stock-croissant") {
         plantes.sort((a, b) => a.quantity - b.quantity);
     } else if (choixTri === "stock-décroissant") {

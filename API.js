@@ -1,4 +1,4 @@
-let Plantes = [];
+let Plantes = [];114
 
 export async function chargerPlantes(){
     try{
@@ -18,5 +18,4 @@ export async function chargerPlantes(){
         
     }
 }
-chargerPlantes()
 
