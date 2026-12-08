@@ -168,82 +168,84 @@ const quantitePlante = document.querySelector("#quantite-plante");
 const prixPlante = document.querySelector("#prix-plante");
 const imagePlante = document.querySelector("#image-plante");
 
+const erreurNom = document.querySelector("#erreur-nom");
+const erreurCategorie = document.querySelector("#erreur-categorie");
+const erreurExposition = document.querySelector("#erreur-exposition");
+const erreurQuantite = document.querySelector("#erreur-quantite");
+const erreurPrix = document.querySelector("#erreur-prix");
+const erreurImage = document.querySelector("#erreur-image");
+
 // L'ajoute d'une card :
 
 const formPlante = document.querySelector("#form-plante");
 
+
 formPlante.addEventListener("submit", function (event) {
     event.preventDefault();
+    let formulaireValide = true;
 
-    const nom = nomPlante.value;
+    const nom = nomPlante.value.trim()
     const categorie = categoriePlante.value;
     const exposition = expositionPlante.value;
     const quantite = Number(quantitePlante.value);
     const prix = Number(prixPlante.value);
-    const image = imagePlante.value
+    const image = imagePlante.value.trim()
+
+    erreurNom.textContent = "";
+    erreurCategorie.textContent = "";
+    erreurExposition.textContent = "";
+    erreurQuantite.textContent = "";
+    erreurPrix.textContent = "";
+    erreurImage.textContent = "";
 
     const regexNom = /^[a-zA-ZÀ-ÿ\s'-]+$/;
     if (!regexNom.test(nom)) {
-
-        Swal.fire({
-            icon: "error",
-            title: "Nom invalide",
-            text: "Veuillez saisir un nom valide."
-        });
-        return;
+        erreurNom.textContent = "Veuillez saisir un nom valide.";
+        formulaireValide = false;
     }
 
     if (categorie === "") {
-        Swal.fire({
-            icon: "error",
-            title: "Catégorie manquante",
-            text: "Veuillez choisir une catégorie."
-        });
-        return;
+        erreurCategorie.textContent = "Veuillez choisir une catégorie.";
+        formulaireValide = false;
     }
 
     if (exposition === "") {
-        Swal.fire({
-            icon: "error",
-            title: "Exposition manquante",
-            text: "Veuillez choisir une exposition."
-        });
-        return;
+        erreurExposition.textContent = "Veuillez choisir une exposition.";
+        formulaireValide = false;
     }
 
     const regexQuantite = /^\d+$/;
 
     if (!regexQuantite.test(quantite.toString())) {
-        Swal.fire({
-            icon: "error",
-            title: "Quantité invalide",
-            text: "La quantité doit être un nombre entier positif ou égal à zéro."
-        });
-        return;
+        erreurQuantite.textContent = "La quantité doit être un nombre entier positif ou égal à zéro.";
+        formulaireValide = false;
     }
 
     const regexPrix = /^\d+(\.\d+)?$/;
 
     if (!regexPrix.test(prix.toString()) || prix <= 0) {
-        Swal.fire({
-            icon: "error",
-            title: "Prix invalide",
-            text: "Le prix doit être un nombre strictement positif."
-        });
+        erreurPrix.textContent = "Le prix doit être un nombre strictement positif.";
+        formulaireValide = false;
+    }
+
+    if (image !== "" && !/^https?:\/\/.+/.test(image)) {
+        erreurImage.textContent = "Veuillez saisir une URL d'image valide.";
+        formulaireValide = false;
+    }
+    if (!formulaireValide) {
         return;
     }
 
-    if (image == "" || !/^https?:\/\/.+/.test(image)) {
-        Swal.fire({
-            icon: "error",
-            title: "champ image invalide",
-            text: "Veuillez saisir une URL d'image valide."
-        });
-        return;
+    if(planteAModifier !==  null){
+        const index = PLANTES.findIndex(p => p.id === planteAModifier.id);
+        PLANTES[index] = {
+            ...planteAModifier,
+            category: categorie,
+            quantity: quantite,
+            price: prix
+        };
     }
-    // question formateur 
-    if (planteAModifier === null) {
-
+    else{
         const nouvellePlante = {
             id: crypto.randomUUID(),
             name: nom,
@@ -255,16 +257,6 @@ formPlante.addEventListener("submit", function (event) {
         };
 
         PLANTES.push(nouvellePlante);
-
-    } else {
-
-        const index = PLANTES.findIndex(p => p.id === planteAModifier.id);
-        PLANTES[index] = {
-            ...planteAModifier,
-            category: categorie,
-            quantity: quantite,
-            price: prix
-        };
     }
     planteAModifier = null;
 

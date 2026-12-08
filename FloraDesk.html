@@ -142,6 +142,7 @@
                             <div class="mb-3">
                                 <label for="nom-plante" class="form-label">Nom de la plante</label>
                                 <input type="text" id="nom-plante" class="form-control">
+                                <div id="erreur-nom" class="text-danger small"></div>
                             </div>
 
                             <div class="mb-3">
@@ -153,6 +154,7 @@
                                     <option value="Arbre fruitier">Arbre fruitier</option>
                                     <option value="Succulente">Succulente</option>
                                 </select>
+                                <div id="erreur-categorie" class="text-danger small"></div>
                             </div>
                             <div class="mb-3">
                                 <label for="exposition-plante" class="form-label">Exposition</label>
@@ -162,20 +164,26 @@
                                     <option value="Mi-ombre">Mi-ombre</option>
                                     <option value="Ombre">Ombre</option>
                                 </select>
+                                <div id="erreur-exposition" class="text-danger small"></div>
                             </div>
 
                             <div class="mb-3">
                                 <label for="quantite-plante" class="form-label">Quantité</label>
                                 <input type="number" id="quantite-plante" class="form-control">
-                                <div class="mb-3">
-                                    <label for="prix-plante" class="form-label">Prix unitaire (DH)</label>
-                                    <input type="number" id="prix-plante" class="form-control">
-                                </div>
+                                <div id="erreur-quantite" class="text-danger small"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="prix-plante" class="form-label">Prix unitaire (DH)</label>
+                                <input type="number" id="prix-plante" class="form-control">
+                                <div id="erreur-prix" class="text-danger small"></div>
+                            </div>
 
-                                <div class="mb-3">
-                                    <label for="image-plante" class="form-label">URL de l'image (facultatif)</label>
-                                    <input type="text" id="image-plante" class="form-control">
-                                </div>
+                            <div class="mb-3">
+                                <label for="image-plante" class="form-label">URL de l'image (facultatif)</label>
+                                <input type="text" id="image-plante" class="form-control">
+                                <div id="erreur-image" class="text-danger small"></div>
+                            </div>
+
                         </form>
                     </div>
 
